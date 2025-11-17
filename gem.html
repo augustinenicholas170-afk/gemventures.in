@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- Perfect mobile viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>GEM VENTURES — Premium Real Estate</title>
+
+  <!-- Premium fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Fullscreen and hide horizontal scroll */
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: linear-gradient(135deg,#04131a 0%, #063044 50%, #031622 100%);
+      color: #eaf7f7;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      line-height: 1.45;
+    }
+
+    :root{
+      --gold: #d4af37;
+      --muted: #cfe8e8;
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --card-shadow: 0 18px 48px rgba(0,0,0,0.6);
+      --max-width: 1200px;
+      --radius: 14px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ====== TOPBAR (sticky) ====== */
+    header.topbar{
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(2,6,10,0.55), rgba(2,6,10,0.20));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      width: 100%;
+    }
+    .top-inner{
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: grid;
+      grid-template-columns: 88px 1fr 320px;
+      gap: 18px;
+      align-items: center;
+    }
+
+    /* Logo 3D spin */
+    .logo-frame { width: 72px; height: 72px; perspective: 900px; display:flex; align-items:center; justify-content:center; }
+    .logo-spin {
+      width: 72px; height: 72px; border-radius: 12px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: var(--card-shadow);
+      transform-style: preserve-3d;
+      animation: spinY 6s linear infinite;
+    }
+    @keyframes spinY { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+    .logo-spin img { width: 54px; height: 54px; object-fit: contain; backface-visibility: hidden; display:block; }
+
+    /* Center title */
+    .site-title { text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; }
+    .site-title h1 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    }
+    .site-title p { margin: 0; font-size: 15px; color: var(--muted); font-weight:700; }
+
+    /* Right contacts */
+    .top-contacts { display:flex; flex-direction:column; gap:6px; align-items:flex-end; font-size:13px; color:var(--muted); }
+    .top-contacts a { color: var(--muted); }
+    .top-contacts .phone { color: #fff; font-weight:800; font-size:15px; }
+
+    /* ====== MAIN LAYOUT ====== */
+    main { max-width: var(--max-width); margin: 22px auto; padding: 0 18px; box-sizing:border-box; }
+
+    /* HERO */
+    .hero {
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      padding: 28px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: var(--card-shadow);
+    }
+    .hero-left h2 {
+      margin:0 0 8px;
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      color:#fff;
+    }
+    .lead { margin:0 0 16px; color:var(--muted); font-weight:600; }
+
+    .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; }
+    .btn {
+      padding: 12px 16px; border-radius: 12px; font-weight:800; cursor:pointer;
+      background: linear-gradient(90deg, var(--gold), #ffd98d);
+      color:#071016; border:none; box-shadow: 0 10px 30px rgba(212,175,55,0.22);
+    }
+    .btn.secondary {
+      background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero-right {
+      padding:14px; border-radius:12px;
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .info h4 { margin: 0 0 6px; color: var(--gold); font-family:"Playfair Display",serif; }
+    .info p { margin:0; color:var(--muted); font-weight:700; }
+
+    /* Section: Popular */
+    .section { margin-top:22px; }
+    .section-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .section-head .left h3 { margin:0; font-family:"Playfair Display",serif; font-size:22px; color:#fff; }
+    .section-head .left p { margin:6px 0 0; color:var(--muted); }
+
+    .badges { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .badge {
+      padding:9px 12px; border-radius:999px; font-size:13px; font-weight:800;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      color:var(--muted);
+    }
+    .badge.gold { background: linear-gradient(90deg, var(--gold), #ffd96b); color:#071016; box-shadow: 0 10px 30px rgba(212,175,55,0.14); }
+
+    /* Gallery */
+    .gallery {
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:14px;
+    }
+    .card {
+      border-radius:12px; overflow:hidden; min-height:180px; position:relative;
+      background: var(--glass-2); border:1px solid rgba(255,255,255,0.03);
+      box-shadow: var(--card-shadow);
+      transform: translateY(18px);
+      opacity:0;
+      animation: reveal .6s cubic-bezier(.2,.9,.3,1) forwards;
+    }
+    .card:nth-child(1){ animation-delay:120ms } .card:nth-child(2){ animation-delay:240ms }
+    .card:nth-child(3){ animation-delay:360ms } .card:nth-child(4){ animation-delay:480ms }
+    @keyframes reveal { to { transform: translateY(0); opacity:1 } }
+
+    .card img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease, filter .5s ease; display:block; }
+    .card:hover img { transform: scale(1.06) rotate(-0.6deg); filter:brightness(1.05) saturate(1.03); }
+
+    .caption { position:absolute; left:12px; bottom:12px; background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25)); color:#fff; padding:8px 12px; border-radius:10px; font-weight:800; font-size:13px; }
+
+    /* Vaanam details */
+    .vaa { margin-top:18px; display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; }
+    .vaa .left { flex:1; min-width:240px; }
+    .vaa .right { min-width:320px; }
+    .details { display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:8px; }
+    .detail { padding:12px; border-radius:10px; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008)); border:1px solid rgba(255,255,255,0.03); }
+    .detail h5 { margin:0 0 6px; font-family:"Playfair Display",serif; color:var(--gold); }
+    .detail p { margin:0; color:var(--muted); font-weight:700; }
+
+    /* Quote */
+    blockquote { margin:18px 0; border-left:4px solid rgba(212,175,55,0.7); padding:12px 16px; background:rgba(255,255,255,0.012); border-radius:10px; color:var(--muted); }
+
+    /* Footer */
+    footer {
+      margin-top:22px; padding:18px; border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex; gap:18px; align-items:flex-start;
+      border:1px solid rgba(255,255,255,0.03); box-shadow: var(--card-shadow);
+    }
+    .contact-card { flex:1; }
+    .map { width:420px; min-height:220px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.04); }
+
+    /* Modal */
+    .modal-backdrop{ position:fixed; inset:0; background:rgba(2,6,8,0.6); display:flex; align-items:center; justify-content:center; z-index:120; opacity:0; pointer-events:none; transition:opacity .18s ease; }
+    .modal-backdrop.open{ opacity:1; pointer-events:auto; }
+    .modal{ width:92%; max-width:760px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.04); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+    .modal h4{ margin:0 0 8px; color:var(--gold); font-family:"Playfair Display",serif }
+    .modal .links a{ display:block; padding:10px 12px; border-radius:10px; margin-top:8px; background:rgba(255,255,255,0.02); color:var(--muted); text-decoration:none; border:1px solid rgba(255,255,255,0.03); font-weight:700 }
+
+    /* Responsive: Mobile centered header layout */
+    @media (max-width: 900px) {
+      .top-inner { grid-template-columns: 56px 1fr; grid-template-rows: auto; gap:8px; align-items:center; padding:10px 16px; }
+      .top-contacts { align-items:center; text-align:center; grid-column:1/-1; margin-top:6px; }
+      .top-contacts a, .top-contacts .phone { display:inline-block; }
+      .logo-frame { justify-self:center; }
+      .site-title { grid-column:1/-1; }
+      .site-title h1 { font-size:22px; }
+      .site-title p { font-size:13px; }
+      /* Make header content stacked & centered */
+      .top-inner { justify-items: center; }
+      .top-contacts { order: 3; }
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 0 12px; }
+      .hero { grid-template-columns: 1fr; padding: 20px; gap:14px; }
+      .gallery { grid-template-columns: 1fr; gap:12px; }
+      .map { width:100%; min-height:200px; }
+      .logo-spin { width:56px; height:56px; }
+      .top-contacts { font-size:13px; gap:4px; }
+      .site-title h1 { font-size:20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (sticky) -->
+  <header class="topbar" role="banner" aria-label="Top header">
+    <div class="top-inner">
+      <!-- LOGO LEFT -->
+      <div class="logo-frame" aria-hidden="false">
+        <div class="logo-spin" title="GEM VENTURES">
+          <img src="https://gemventurestrichy.com/wp-content/uploads/2025/08/Gem-ventures-Fav-icon.png" alt="Gem Ventures logo">
+        </div>
+      </div>
+
+      <!-- CENTER TITLE -->
+      <div class="site-title" role="heading" aria-level="1">
+        <h1>GEM VENTURES</h1>
+        <p>Your trusted real estates expert</p>
+      </div>
+
+      <!-- CONTACT RIGHT (on desktop) / centered on mobile -->
+      <div class="top-contacts" aria-label="contact info">
+        <div class="phone"><a href="tel:+918667025601">+91 8667025601</a></div>
+        <div class="email"><a href="mailto:veronikapaul888@gmail.com">veronikapaul888@gmail.com</a></div>
+        <div class="addr" style="font-size:12px; color:var(--muted)">No.4 Salai Road, Opp. to City Hospital, Thillai Nagar, Trichy -620018</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main role="main">
+    <!-- HERO -->
+    <section class="hero" aria-label="hero">
+      <div class="hero-left">
+        <h2>Premium Plots • Trusted Locations • Lasting Value</h2>
+        <p class="lead">At <strong>Gem Ventures</strong> we design and deliver thoughtfully planned plotted layouts across Tamilnadu with strong approvals and premium amenities. Explore our popular properties below.</p>
+
+        <div class="cta">
+          <a class="btn" href="#popular">Explore Properties</a>
+        </div>
+
+        <div style="margin-top:14px; color:var(--muted); font-size:13px;">
+          <strong style="color:var(--gold)">Popular Property</strong> — At Gem Ventures, we are dedicated to creating exceptional Plots across Tamilnadu. With 5+ landmark projects spread across the state.
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="quick info">
+        <div class="info">
+          <h4>Office</h4>
+          <p>No.4 Salai Road, Opp. to City Hospital, Thillai Nagar, Trichy -620018</p>
+        </div>
+        <div class="info">
+          <h4>Call / Email</h4>
+          <p><a href="tel:+918667025601" style="color:var(--muted)">+91 8667025601</a> • <a href="mailto:veronikapaul888@gmail.com" style="color:var(--muted)">veronikapaul888@gmail.com</a></p>
+        </div>
+        <div class="info">
+          <h4>Find Us</h4>
+          <p><a href="https://goo.gl/maps/MRDUKscPfKcvFK7U9" target="_blank" rel="noopener" style="color:var(--muted)">Google Maps — Thillai Nagar, Trichy</a></p>
+        </div>
+
+        <!-- View Properties button opens modal -->
+        <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+          <button id="viewPropsBtn" class="btn secondary" aria-haspopup="dialog">View Properties</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Popular properties -->
+    <section id="popular" class="section" aria-labelledby="popular-heading">
+      <div class="section-head">
+        <div class="left">
+          <h3 id="popular-heading">Popular Property</h3>
+          <p>At Gem Ventures, we are dedicated to creating exceptional Plots across Tamilnadu. With 5+ landmark projects spread throughout the state.</p>
+        </div>
+
+        <div class="badges" aria-hidden="false">
+          <span class="badge gold">RERA APPROVED</span>
+          <span class="badge">DTCP APPROVED</span>
+          <span class="badge">Luxury Amenities</span>
+          <span class="badge">Prime Locations</span>
+        </div>
+      </div>
+
+      <div class="gallery" role="list" aria-label="project gallery">
+        <article class="card" role="listitem">
+          <img src="https://gemventurestrichy.com/wp-content/uploads/2025/08/Pearl.png" alt="Pearl - Gem Ventures">
+          <div class="caption">Pearl</div>
+        </article>
+
+        <article class="card" role="listitem">
+          <a href="https://gemventurestrichy.com/projects/vaanam/" target="_blank" rel="noopener" style="display:block;height:100%;">
+            <img src="https://gemventurestrichy.com/wp-content/uploads/2025/08/Vaanam-Banner.png" alt="Vaanam Banner - Gem Ventures">
+            <div class="caption">Vaanam - Trichy</div>
+          </a>
+        </article>
+
+        <article class="card" role="listitem">
+          <a href="https://gemventurestrichy.com/projects/vaanam/" target="_blank" rel="noopener" style="display:block;height:100%;">
+            <img src="https://gemventurestrichy.com/wp-content/uploads/2025/08/Vaanam-Banner.png" alt="Vaanam - Details">
+            <div class="caption">Vaanam — Details</div>
+          </a>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="https://gemventurestrichy.com/wp-content/uploads/2025/08/Kings-Avenue.png" alt="Kings Avenue - Gem Ventures">
+          <div class="caption">Kings Avenue</div>
+        </article>
+      </div>
+
+      <!-- Vaanam details -->
+      <div class="vaa" aria-label="Vaanam details">
+        <div class="left">
+          <h4 style="margin:0 0 6px; font-family:'Playfair Display',serif; color:var(--gold)">Vaanam - Trichy</h4>
+          <p style="margin:0; color:var(--muted)">A premium plotted layout near Trichy offering excellent road connectivity and approved clearances.</p>
+        </div>
+
+        <div class="right">
+          <div class="details">
+            <div class="detail">
+              <h5>Plot area</h5>
+              <p>2000 - 2100 Sq.ft per Unit</p>
+            </div>
+            <div class="detail">
+              <h5>Total Plots</h5>
+              <p>86</p>
+            </div>
+            <div class="detail">
+              <h5>Area</h5>
+              <p>Trichy to Madurai NH Nagamagalam</p>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <div class="detail" style="display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <h5>RERA</h5>
+                <p>Approved</p>
+              </div>
+              <div>
+                <a class="btn" href="https://goo.gl/maps/MRDUKscPfKcvFK7U9" target="_blank" rel="noopener">View Location</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section>
+      <blockquote>
+        <p style="margin:0; font-style:italic;">"Buy land — it's the only thing they aren't making more of. Choose locations that last generations."</p>
+        <cite style="display:block; margin-top:8px; color:var(--muted); font-weight:700;">— GEM VENTURES</cite>
+      </blockquote>
+    </section>
+
+    <!-- Footer -->
+    <footer aria-label="footer">
+      <div class="contact-card">
+        <h4 style="margin:0 0 8px; font-family:'Playfair Display',serif; color:var(--gold)">Contact Gem Ventures</h4>
+        <p style="color:var(--muted)"><strong>Address:</strong> No.4 Salai Road, Opp. to City Hospital, Thillai Nagar, Trichy -620018</p>
+        <p style="color:var(--muted)"><strong>Phone:</strong> <a href="tel:+918667025601" style="color:var(--muted)">+91 8667025601</a></p>
+        <p style="color:var(--muted)"><strong>Email:</strong> <a href="mailto:veronikapaul888@gmail.com" style="color:var(--muted)">veronikapaul888@gmail.com</a></p>
+
+        <div style="margin-top:12px; display:flex; gap:10px;">
+          <a class="btn" href="mailto:veronikapaul888@gmail.com">Enquire Now</a>
+          <a class="btn secondary" href="tel:+918667025601">Call</a>
+        </div>
+      </div>
+
+      <div class="map" aria-hidden="false">
+        <iframe
+          src="https://www.google.com/maps?q=No%2C4+Salai+Road+Opp+to+City+Hospital+Thillai+Nagar+Trichy+620018&output=embed"
+          width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Gem Ventures Location"></iframe>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal: View Properties -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h4 id="modalTitle">View Properties & External References</h4>
+      <p style="margin:0; color:var(--muted)">Open property listings and references for Gem Ventures.</p>
+
+      <div class="links" style="margin-top:12px;">
+        <a href="https://www.99land.com/property/trichy-gem-ventures/" target="_blank" rel="noopener">99land — Gem Ventures listing</a>
+        <a href="https://www.indiamart.com/gem-ventures-tiruchirappalli/" target="_blank" rel="noopener">IndiaMART — Gem Ventures</a>
+        <a href="https://www.99land.com/property/trichy-gem-ventures/" target="_blank" rel="noopener">99land — image reference</a>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button id="closeModal" class="btn secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // Modal controls
+      const viewBtn = document.getElementById('viewPropsBtn');
+      const backdrop = document.getElementById('modalBackdrop');
+      const closeBtn = document.getElementById('closeModal');
+
+      function openModal(){
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden','false');
+      }
+      function closeModal(){
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden','true');
+      }
+
+      if(viewBtn) viewBtn.addEventListener('click', openModal);
+      if(closeBtn) closeBtn.addEventListener('click', closeModal);
+      if(backdrop) backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeModal(); });
+
+      // Gallery highlight loop on wide screens
+      const gallery = document.querySelector('.gallery');
+      if(window.innerWidth > 1100 && gallery){
+        const cards = Array.from(gallery.children);
+        let idx = 0;
+        setInterval(()=>{
+          cards.forEach(c => { c.style.transform = ''; c.style.transition = 'transform 520ms ease'; });
+          const c = cards[idx % cards.length];
+          c.style.transform = 'translateY(-6px) scale(1.02)';
+          idx++;
+        }, 2600);
+      }
+
+      // Ensure alt text exists for images
+      document.querySelectorAll('img').forEach(img=>{
+        if(!img.alt || img.alt.trim()==='') img.alt = 'Gem Ventures property image';
+      });
+
+      // Logo click pulse
+      const logoSpin = document.querySelector('.logo-spin');
+      if(logoSpin){
+        logoSpin.addEventListener('click', ()=>{
+          logoSpin.animate([
+            { transform: 'rotateY(0deg) scale(1)' },
+            { transform: 'rotateY(180deg) scale(1.08)' },
+            { transform: 'rotateY(360deg) scale(1)' }
+          ], { duration: 700, easing: 'cubic-bezier(.2,.9,.3,1)' });
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
